@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAP FICO R2R Frontend</title>
+  <link rel="stylesheet" href="r2r_styles.css">
+</head>
+<body>
+  <header class="topbar" id="top">
+    <div class="brand">
+      <span class="brand-kicker">SAP FICO</span>
+      <h1>Record-to-Report (R2R)</h1>
+      <p>Static frontend based on the provided SAP FICO project report</p>
+    </div>
+    <nav class="navbar">
+      <a href="#overview">Overview</a>
+      <a href="#concepts">Concepts</a>
+      <a href="#close-cycle">Close Cycle</a>
+      <a href="#tcodes">T-Codes</a>
+      <a href="#stack">Stack</a>
+    </nav>
+  </header>
+
+  <main class="page-shell">
+    <section class="hero section" id="overview">
+      <div class="card hero-copy">
+        <p class="eyebrow">Overview</p>
+        <h2>Month-End and Year-End Financial Close in SAP FICO</h2>
+        <p>
+          This page captures the main topics from the Record-to-Report project report for SAP
+          Financial Accounting and Controlling. It highlights how SAP FICO records business
+          transactions, supports reconciliations, automates close activities, and produces
+          statutory financial statements directly from the system of record.
+        </p>
+        <div class="hero-metrics">
+          <div>
+            <strong>7</strong>
+            <span>Close activities</span>
+          </div>
+          <div>
+            <strong>8</strong>
+            <span>Core transaction codes</span>
+          </div>
+          <div>
+            <strong>6</strong>
+            <span>Technology elements</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="card hero-panel">
+        <p class="eyebrow">Business Challenges</p>
+        <ul class="bullet-list">
+          <li>No centralized General Ledger for reporting.</li>
+          <li>Manual reconciliation between GL, AR, AP, and assets.</li>
+          <li>Late or inaccurate accruals and provisions.</li>
+          <li>Foreign currency balances not revalued correctly.</li>
+          <li>Manual depreciation and risky year-end carry forward.</li>
+          <li>Financial statements prepared outside the accounting system.</li>
+        </ul>
+        <p class="solution-note">
+          SAP FICO addresses this with an integrated close platform covering GL, AR, AP, FI-AA,
+          revaluation, carry forward, period control, and financial reporting.
+        </p>
+      </aside>
+    </section>
+
+    <section class="section" id="concepts">
+      <div class="section-heading">
+        <p class="eyebrow">Foundations</p>
+        <h2>Key Concepts and Terminology</h2>
+      </div>
+      <div class="concept-grid">
+        <article class="card concept-card">
+          <h3>General Ledger</h3>
+          <p>The master record of financial transactions and the primary source for financial reporting.</p>
+        </article>
+        <article class="card concept-card">
+          <h3>Company Code</h3>
+          <p>The legal accounting entity for which a complete set of financial statements is prepared.</p>
+        </article>
+        <article class="card concept-card">
+          <h3>Fiscal Year Variant</h3>
+          <p>The structure that defines accounting periods and the fiscal calendar used for postings.</p>
+        </article>
+        <article class="card concept-card">
+          <h3>Posting Period</h3>
+          <p>The open accounting window that determines where documents are allowed to post.</p>
+        </article>
+        <article class="card concept-card">
+          <h3>Document Type</h3>
+          <p>The document classification that controls number ranges, allowed accounts, and behavior.</p>
+        </article>
+        <article class="card concept-card">
+          <h3>Clearing</h3>
+          <p>The settlement process that matches invoices, payments, and credits to remove open items.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="close-cycle">
+      <div class="section-heading">
+        <p class="eyebrow">Financial Close Lifecycle</p>
+        <h2>Record-to-Report Close Cycle</h2>
+      </div>
+
+      <div class="lifecycle-controls">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="recording">Recording</button>
+        <button class="filter-btn" data-filter="reconciliation">Reconciliation</button>
+        <button class="filter-btn" data-filter="closing">Closing</button>
+      </div>
+
+      <div class="timeline">
+        <article class="card timeline-card" data-group="recording">
+          <div class="timeline-top">
+            <span class="step">01</span>
+            <div>
+              <p class="tcode">F-02</p>
+              <h3>Post GL Entries</h3>
+            </div>
+          </div>
+          <p>Post manual journal entries for accruals, provisions, corrections, and other direct GL adjustments.</p>
+        </article>
+
+        <article class="card timeline-card" data-group="reconciliation">
+          <div class="timeline-top">
+            <span class="step">02</span>
+            <div>
+              <p class="tcode">F-28</p>
+              <h3>Process Accounts Receivable</h3>
+            </div>
+          </div>
+          <p>Post incoming customer payments and clear open invoices so AR reflects true outstanding balances.</p>
+        </article>
+
+        <article class="card timeline-card" data-group="reconciliation">
+          <div class="timeline-top">
+            <span class="step">03</span>
+            <div>
+              <p class="tcode">F-44</p>
+              <h3>Process Accounts Payable</h3>
+            </div>
+          </div>
+          <p>Clear vendor open items, reconcile AP balances, and settle invoices, memos, or advance payments.</p>
+        </article>
+
+        <article class="card timeline-card" data-group="closing">
+          <div class="timeline-top">
+            <span class="step">04</span>
+            <div>
+              <p class="tcode">F.05</p>
+              <h3>Foreign Currency Revaluation</h3>
+            </div>
+          </div>
+          <p>Revalue foreign-currency balances at period-end rates and post unrealized gains or losses.</p>
+        </article>
+
+        <article class="card timeline-card" data-group="closing">
+          <div class="timeline-top">
+            <span class="step">05</span>
+            <div>
+              <p class="tcode">AFAB</p>
+              <h3>Run Depreciation</h3>
+            </div>
+          </div>
+          <p>Post periodic depreciation to the P&amp;L, accumulated depreciation, and relevant cost centers.</p>
+        </article>
+
+        <article class="card timeline-card" data-group="closing">
+          <div class="timeline-top">
+            <span class="step">06</span>
+            <div>
+              <p class="tcode">FAGLGVTR / F.16</p>
+              <h3>Balance Carry Forward</h3>
+            </div>
+          </div>
+          <p>Transfer closing balance sheet amounts into the new year and close P&amp;L to retained earnings.</p>
+        </article>
+
+        <article class="card timeline-card" data-group="closing">
+          <div class="timeline-top">
+            <span class="step">07</span>
+            <div>
+              <p class="tcode">F.01 / S_ALR_87012284</p>
+              <h3>Generate Financial Statements</h3>
+            </div>
+          </div>
+          <p>Produce Balance Sheet and Profit &amp; Loss outputs directly from the General Ledger and reporting structures.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="tcodes">
+      <div class="section-heading">
+        <p class="eyebrow">Execution Layer</p>
+        <h2>Transaction Codes Covered</h2>
+      </div>
+      <div class="code-grid">
+        <button class="card code-card" data-title="F-02" data-desc="Manual General Ledger posting for accruals, provisions, corrections, and financial adjustments.">
+          <span>F-02</span>
+          <strong>GL Posting</strong>
+        </button>
+        <button class="card code-card" data-title="F-28" data-desc="Incoming payment posting and customer invoice clearing in Accounts Receivable.">
+          <span>F-28</span>
+          <strong>Incoming Payments</strong>
+        </button>
+        <button class="card code-card" data-title="F-44" data-desc="Manual vendor account clearing in Accounts Payable for open items and credit memos.">
+          <span>F-44</span>
+          <strong>Clear Vendor</strong>
+        </button>
+        <button class="card code-card" data-title="F.05" data-desc="Period-end foreign currency valuation for bank, AR, AP, and other foreign currency balances.">
+          <span>F.05</span>
+          <strong>FX Revaluation</strong>
+        </button>
+        <button class="card code-card" data-title="AFAB" data-desc="Periodic depreciation run for asset accounting and related financial postings.">
+          <span>AFAB</span>
+          <strong>Depreciation Run</strong>
+        </button>
+        <button class="card code-card" data-title="FAGLGVTR" data-desc="New GL balance carry forward used during year-end close into the new fiscal year.">
+          <span>FAGLGVTR</span>
+          <strong>Carry Forward</strong>
+        </button>
+        <button class="card code-card" data-title="F.01" data-desc="Financial statement generation using a Financial Statement Version and selected periods.">
+          <span>F.01</span>
+          <strong>Financial Statements</strong>
+        </button>
+        <button class="card code-card" data-title="S_ALR_87012284" data-desc="Standard Balance Sheet and Profit &amp; Loss report with period and comparative views.">
+          <span>S_ALR_87012284</span>
+          <strong>Balance Sheet &amp; P&amp;L</strong>
+        </button>
+      </div>
+    </section>
+
+    <section class="section split-section" id="stack">
+      <div class="card">
+        <div class="section-heading compact">
+          <p class="eyebrow">Technology Stack</p>
+          <h2>Platform and Tools</h2>
+        </div>
+        <ul class="bullet-list">
+          <li>SAP ECC 6.0 / SAP S/4HANA Finance 2021</li>
+          <li>SAP GUI 7.70</li>
+          <li>SAP Fiori Launchpad</li>
+          <li>SAP HANA Database</li>
+          <li>SAP Solution Manager</li>
+          <li>SAP Financial Closing Cockpit</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <div class="section-heading compact">
+          <p class="eyebrow">Unique Points</p>
+          <h2>What Makes SAP FICO Strong</h2>
+        </div>
+        <ul class="bullet-list">
+          <li>Real-time integration with MM, SD, HR, PP, and other operational modules.</li>
+          <li>Immutable financial document principle with a complete audit trail.</li>
+          <li>Parallel accounting support through multiple ledgers.</li>
+          <li>Recurring entries and accrual automation for close consistency.</li>
+          <li>Financial Closing Cockpit for monitored, accountable close execution.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="card takeaway-card">
+        <p class="eyebrow">Conclusion</p>
+        <h2>Why R2R in SAP FICO Matters</h2>
+        <p>
+          SAP FICO provides a controlled, auditable, and highly integrated framework for month-end
+          and year-end close. From journal postings and open item clearing to FX valuation,
+          depreciation, carry forward, and statutory reporting, the entire financial close process
+          is managed inside one connected system.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <button class="scroll-top" id="scrollTop" aria-label="Back to top">↑</button>
+
+  <div class="modal hidden" id="codeModal" aria-hidden="true">
+    <div class="modal-card">
+      <button class="modal-close" id="closeModal" aria-label="Close details">×</button>
+      <p class="eyebrow">Transaction Detail</p>
+      <h3 id="modalTitle"></h3>
+      <p id="modalDesc"></p>
+    </div>
+  </div>
+
+  <script src="r2r_script.js"></script>
+</body>
+</html>
